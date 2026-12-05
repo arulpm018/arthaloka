@@ -30,7 +30,9 @@ window.weddingConfig = {
     closing: 'assets/illustrations/closing-fifi-arul-portraits.webp',
     couple: 'assets/illustrations/couple.webp',
     profileCouple: 'assets/illustrations/profile-pair.webp',
-    bride: '', groom: ''
+    // Potret mempelai di bagian Kedua Mempelai: foto asli dalam bingkai lengkung emas
+    // (dipotong dengan .claude/potret-build.py). Kosongkan keduanya untuk kembali ke ilustrasi profileCouple.
+    bride: 'assets/photos/profil-fifi.webp', groom: 'assets/photos/profil-arul.webp'
   },
   decorations: {
     galleryCamera: 'assets/decorations/gallery-vintage-camera.webp',
@@ -70,7 +72,7 @@ window.weddingConfig = {
     enabled: true,
     transitionMs: 2000,
     pixelsPerSecond: 110,
-    pauses: { names: 5500, verse: 4000, couple: 3500, date: 2000, celebration: 4000, gallery: 3000, gift: 3500, forever: 2500, credits: 4000 }
+    pauses: { names: 5500, verse: 4000, couple: 3500, date: 2000, celebration: 4000, gallery: 3000, portraits: 14000, gift: 3500, forever: 2500, credits: 4000 }
   },
   // Satu strip; order adalah urutan KELUAR dari printer (1, 2, 3, ...).
   // Jumlah lembar mengikuti jumlah foto di sini, maksimal 9; tambah foto ke-9 cukup di daftar ini.
@@ -177,6 +179,23 @@ window.weddingConfig = {
             "height": 961
       }
 ]
+  },
+  // Galeri prewedding: foto digantung satu baris dalam bingkai emas. Urutan di sini = urutan di
+  // dinding (maksimal 20). alt: deskripsi foto untuk pembaca layar. wide: true untuk foto mendatar.
+  // autoplayMs: jeda galeri berjalan sendiri.
+  portraits: {
+    enabled: true,
+    autoplayMs: 2600,
+    photos: [
+      { src: 'assets/photos/prewed-1.webp', alt: 'Fifi berdiri dan Arul duduk di taman, berbusana adat Minang burgundy bersulam emas.' },
+      { src: 'assets/photos/prewed-2.webp', alt: 'Arul dan Fifi berhadapan sambil berpegangan tangan di depan sorot cahaya jingga.' },
+      { src: 'assets/photos/prewed-3.webp', alt: 'Fifi dan Arul berdiri saling membelakangi di taman, di samping televisi tua dan payung hitam.' },
+      { src: 'assets/photos/prewed-4.webp', alt: 'Arul duduk di kursi dan Fifi bersimpuh di depannya, di depan sorot cahaya jingga.' },
+      { src: 'assets/photos/prewed-5.webp', alt: 'Fifi berdiri di atas permadani di taman sementara Arul melintas di depannya.' },
+      { src: 'assets/photos/prewed-6.webp', alt: 'Arul dan Fifi berjalan bergandengan sambil saling menatap.' },
+      { src: 'assets/photos/prewed-7.webp', alt: 'Arul menoleh ke kamera, Fifi berdiri di belakangnya di samping meja ukir berbunga.' },
+      { src: 'assets/photos/prewed-8.webp', alt: 'Fifi berpose anggun dengan suntiang emas, Arul di latar depan.' }
+    ]
   },
   // Credit penutup ala film setelah salam penutup. Nama mempelai dan orang tua diambil dari
   // atas. invitersNote: kalimat adat di bawah judul "Turut Mengundang" (boleh kosong).

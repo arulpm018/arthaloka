@@ -202,6 +202,8 @@
   // After the wedding, photos of the day (config.after.photos) replace the pre-wedding set.
   const afterPhotos = after ? (config.after?.photos || []).filter(photo => photo?.src) : [];
   window.WeddingGallery?.mount({ config: afterPhotos.length ? { ...config.gallery, photos: afterPhotos } : config.gallery, reducedMotion });
+  // The prewedding portraits hang on their own wall after the photobooth.
+  window.WeddingWall?.mount({ config: config.portraits, reducedMotion });
   document.addEventListener('wedding:lightbox-change', event => { if (event.detail?.open) autoScroll?.pause(); });
 
   // Optional RSVP. Endpoint contract: only {saved:true} confirms persistence.

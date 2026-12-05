@@ -1,8 +1,11 @@
 /* Full-screen photo viewer. Kept outside the printer's clipped animation layer. */
 (() => {
   'use strict';
+  let shared;   // opens the one dialog on a given set of photos
   window.WeddingPhotoViewer = {
-    mount({ photos }) {
+    mount({ photos: own }) {
+      if (shared) return { open: (position, source) => shared(own, position, source) };
+      let photos = own;
       const dialog = document.querySelector('#gallery-lightbox');
       if (!dialog || typeof dialog.showModal !== 'function') return null;
       const image = dialog.querySelector('img');
@@ -64,17 +67,16 @@
         if (trigger?.isConnected) trigger.focus({ preventScroll: true });
         announce(false);
       });
-      return {
-        open(position, source) {
-          if (!safeSource(photos[position]?.src || '')) return;
-          trigger = source; showPhoto(position);
-          if (!dialog.open) {
-            dialog.showModal(); open = true;
-            document.documentElement.classList.add('vv-photo-viewer-open');
-            announce(true); closeButton.focus({ preventScroll: true });
-          }
+      shared = (set, position, source) => {
+        if (!safeSource(set[position]?.src || '')) return;
+        photos = set; trigger = source; showPhoto(position);
+        if (!dialog.open) {
+          dialog.showModal(); open = true;
+          document.documentElement.classList.add('vv-photo-viewer-open');
+          announce(true); closeButton.focus({ preventScroll: true });
         }
       };
+      return { open: (position, source) => shared(own, position, source) };
     }
   };
 })();

@@ -1,0 +1,108 @@
+/* Prewedding portraits hung in one row on the velvet stage, like paintings in a gallery. Each
+   piece = brass picture light + gold frame (wall.js builds them from wedding-config.js). The
+   frame and lamp are drawn in CSS; to use painted artwork instead, see prompt-galeri.md. */
+#portraits { justify-content: center; gap: 0; padding-inline: 0; overflow: hidden; }
+#portraits .vv-gallery-heading { text-align: center; padding-inline: 24px; }
+#portraits .vv-gallery-title {
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  font: italic 500 clamp(40px, 11vw, 58px)/1.15 var(--serif); letter-spacing: .01em;
+  color: transparent; background: linear-gradient(180deg, #fff6df 12%, #f1dcab 55%, #cfa765 100%);
+  -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 8px #0009);
+}
+/* a small gold sprig on each side of the title */
+#portraits .vv-gallery-title::before, #portraits .vv-gallery-title::after {
+  content: ''; flex: 0 0 34px; height: 18px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 18'%3E%3Cg fill='%23d9b56b'%3E%3Cpath d='M1 9h18' stroke='%23d9b56b' stroke-width='1' fill='none'/%3E%3Cpath d='M20 9c3-5 8-6 13-5-3 4-8 6-13 5z'/%3E%3Cpath d='M20 9c3 5 8 6 13 5-3-4-8-6-13-5z' opacity='.75'/%3E%3Cpath d='M9 9c1-4 4-6 8-6-1 4-4 6-8 6z' opacity='.8'/%3E%3Cpath d='M9 9c1 4 4 6 8 6-1-4-4-6-8-6z' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+#portraits .vv-gallery-title::before { transform: scaleX(-1); }
+#portraits .vv-gallery-heading p { margin-top: 8px; font: italic 400 clamp(17px, 4.6vw, 21px)/1.5 var(--serif); color: #ecdcc0; }
+
+/* The wall: one row, the middle piece in the light. */
+#portraits .vv-wall { width: 100%; margin-top: 6px; }
+#portraits .vv-wall-track {
+  --piece: min(62vw, 290px);
+  display: flex; align-items: center; gap: clamp(6px, 2.5vw, 22px); list-style: none; margin: 0;
+  padding: 58px calc(50% - var(--piece) / 2) 26px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#portraits .vv-wall-track::-webkit-scrollbar { display: none; }
+#portraits .vv-piece {
+  position: relative; flex: 0 0 var(--piece); scroll-snap-align: center;
+  display: grid; justify-items: center; gap: 18px;
+  transform: scale(.8); transform-origin: 50% 42%; opacity: .62; filter: saturate(.8) brightness(.8);
+  transition: transform .6s var(--vv-ease), opacity .6s ease, filter .6s ease;
+}
+#portraits .vv-piece.is-current { transform: none; opacity: 1; filter: none; }
+/* a landscape photograph hangs in a landscape frame, wider than the portraits */
+#portraits .vv-piece.is-wide { flex-basis: min(84vw, 400px); }
+#portraits .vv-piece.is-wide .vv-frame { aspect-ratio: 3 / 2; }
+
+/* Gold frame: an outer moulding, a dark groove, and a bright inner lip around the photograph. */
+#portraits .vv-frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; padding: 0; cursor: zoom-in;
+  border: clamp(9px, 3.4vw, 15px) solid #b98d3f; border-radius: 3px; background: #1a0d08;
+  border-image: linear-gradient(135deg, #fbeab2 0%, #d8ae58 14%, #8a6524 32%, #e7c779 50%, #9a7430 68%, #f3d98f 86%, #b98d3f 100%) 1;
+  box-shadow: 0 0 0 1px #4b3410, 0 0 0 3px #e9cd86, 0 0 0 4px #5d4316, 0 22px 34px #000000b3, 0 0 0 0 #ffd98a00;
+  transition: box-shadow .6s ease;
+}
+#portraits .vv-piece:not(.is-current) .vv-frame { cursor: pointer; }
+#portraits .vv-piece.is-current .vv-frame {
+  box-shadow: 0 0 0 1px #4b3410, 0 0 0 3px #e9cd86, 0 0 0 4px #5d4316, 0 22px 34px #000000b3, 0 -6px 46px 4px #ffd98a38;
+}
+#portraits .vv-frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none;
+  box-shadow: 0 0 0 2px #3b290d, 0 0 0 3px #f0d792;
+}
+/* the inner shade a deep frame casts on its picture */
+#portraits .vv-frame::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset 0 0 0 2px #2a1c08, inset 0 0 0 3px #e9cd86b3, inset 0 6px 14px 3px #00000080;
+}
+#portraits .vv-frame:hover, #portraits .vv-frame:active { transform: none; }
+#portraits .vv-frame:focus-visible { outline: 2px solid #ecd3a0; outline-offset: 8px; }
+
+/* Brass picture light above the frame; it only burns over the middle piece. */
+#portraits .vv-lamp {
+  position: absolute; z-index: 2; top: -40px; left: 50%; width: 46%; height: 10px; transform: translateX(-50%);
+  border-radius: 6px; background: linear-gradient(180deg, #f6e2a0, #c59a48 45%, #6f5119);
+  box-shadow: 0 2px 5px #000a;
+}
+#portraits .vv-lamp::before {            /* the arm that holds it */
+  content: ''; position: absolute; left: 50%; top: -11px; width: 16px; height: 14px; transform: translateX(-50%);
+  border: 3px solid #b98d3f; border-bottom: 0; border-radius: 9px 9px 0 0;
+}
+#portraits .vv-lamp::after {             /* its pool of light on the wall and the frame */
+  content: ''; position: absolute; left: 50%; top: 6px; width: 250%; height: 150px; transform: translateX(-50%);
+  background: radial-gradient(ellipse 50% 100% at 50% 0, #ffe2a070, #ffd98a2e 38%, #ffd98a00 72%);
+  opacity: 0; transition: opacity .7s ease; pointer-events: none;
+}
+#portraits .vv-piece.is-current .vv-lamp::after { opacity: 1; }
+
+/* Arrows and dots */
+#portraits .vv-wall-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin-top: 6px; }
+#portraits .vv-wall-controls > button {
+  width: 44px; height: 44px; padding: 0; border: 0; background: none; color: #e3c27a; display: grid; place-items: center;
+}
+#portraits .vv-wall-controls > button svg { width: 22px; height: 22px; stroke-width: 1.6; }
+#portraits .vv-wall-controls > button:disabled { opacity: .3; cursor: default; }
+#portraits .vv-wall-controls > button:hover { transform: none; box-shadow: none; }
+#portraits .vv-wall-dots { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+#portraits .vv-wall-dots button {
+  display: block; width: 9px; height: 9px; padding: 0; border: 1px solid #e3c27a; border-radius: 50%; background: none;
+  /* a finger-sized target around the small dot */
+  position: relative;
+}
+#portraits .vv-wall-dots button::after { content: ''; position: absolute; inset: -12px -5px; }
+#portraits .vv-wall-dots button[aria-current='true'] { background: #e3c27a; }
+/* a long wall: smaller dots so they still fit a phone */
+#portraits .vv-wall-dots.is-many { gap: 6px; }
+#portraits .vv-wall-dots.is-many button { width: 7px; height: 7px; }
+#portraits .vv-wall-dots.is-many button::after { inset: -12px -3px; }
+#portraits .vv-wall-controls:has(.is-many) { gap: 8px; }
+#portraits .vv-wall-dots button:hover { transform: none; box-shadow: none; }
+
+#portraits .vv-gallery-hint { margin-top: 8px; font: 11px/1.8 var(--sans); letter-spacing: .04em; color: #cfc0a8; text-align: center; }
+@media (prefers-reduced-motion: reduce) {
+  #portraits .vv-piece, #portraits .vv-frame, #portraits .vv-lamp::after { transition: none; }
+}
