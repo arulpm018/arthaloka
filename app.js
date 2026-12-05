@@ -28,7 +28,14 @@
   // Minang titles (Anak Daro, Marapulai) above the full names; an empty title hides its line.
   $$('[data-role]').forEach(el => { const title = config[el.dataset.role].title || ''; el.textContent = title; el.hidden = !title; });
   const params = new URLSearchParams(location.search);
-  const suppliedGuest = params.get('to')?.trim().slice(0,120);
+  // The guest's name comes from the link: ?to=Nama, or the path itself (/Pak-Budi, see vercel.json).
+  // In the path, - _ and + stand for spaces. Dots are kept (H. Ahmad, S.Kom).
+  const pathGuest = (() => {
+    const segment = location.pathname.replace(/^\/+|\/+$/g, '');
+    if (!segment || segment.includes('/') || /^index(\.html)?$/i.test(segment)) return '';
+    try { return decodeURIComponent(segment).replace(/[-_+]+/g, ' '); } catch { return ''; }
+  })();
+  const suppliedGuest = (params.get('to') || pathGuest).replace(/\s+/g, ' ').trim().slice(0,120);
   text('#guest-name', suppliedGuest || config.guestDefault || 'Bapak/Ibu/Saudara/i');
 
   // Time-based phase: before → eve (H-1) → day (hari H) → after. ?fase=… previews one.
