@@ -75,7 +75,7 @@ window.weddingConfig = {
     pauses: { names: 5500, verse: 4000, couple: 3500, date: 2000, celebration: 4000, gallery: 3000, portraits: 14000, gift: 3500, forever: 2500, credits: 4000 }
   },
   // Satu strip; order adalah urutan KELUAR dari printer (1, 2, 3, ...).
-  // Jumlah lembar mengikuti jumlah foto di sini, maksimal 9; tambah foto ke-9 cukup di daftar ini.
+  // Jumlah lembar mengikuti jumlah foto di sini, maksimal 9.
   // src kosong = placeholder. fit 'contain' mempertahankan seluruh foto.
   // focus: [xPersen,yPersen] dipakai jika fit diganti menjadi 'cover'.
   gallery: {
@@ -141,42 +141,6 @@ window.weddingConfig = {
             ],
             "width": 1440,
             "height": 961
-      },
-      {
-            "order": 6,
-            "src": "assets/photos/MASPIC-235.webp",
-            "alt": "Pasangan berpose di samping dinding batu dan tanaman hijau.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
-      },
-      {
-            "order": 7,
-            "src": "assets/photos/MASPIC-194.webp",
-            "alt": "Pasangan berpelukan dengan buket bunga di taman.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
-      },
-      {
-            "order": 8,
-            "src": "assets/photos/MASPIC-189.webp",
-            "alt": "Pasangan berdiri berdekatan membawa buket di halaman taman.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
       }
 ]
   },
@@ -197,32 +161,9 @@ window.weddingConfig = {
       { src: 'assets/photos/prewed-8.webp', alt: 'Fifi berpose anggun dengan suntiang emas, Arul di latar depan.' }
     ]
   },
-  // Credit penutup ala film setelah salam penutup. Nama mempelai dan orang tua diambil dari
-  // atas. invitersNote: kalimat adat di bawah judul "Turut Mengundang" (boleh kosong).
-  // inviters: daftar keluarga yang turut mengundang, per kelompok (title + names).
-  // Setelah credit selesai, tirai menutup dengan ucapan terima kasih.
-  credits: {
-    enabled: true,
-    invitersNote: 'Hormat Kami Nan Mananti Silang Nan Sapangka Karakok Nan Bajunjuang',
-    inviters: [
-      { title: 'Keluarga Besar', names: [
-        'Kel. Bpk. Syamsurizal, S. AT & Ibu Chandrawati, SE',
-        'Kel. Bpk. H. Albert Ambo & Ibu Hertina Susanti',
-        'Kel. Bpk. Safri Vega & Ibu Feby',
-        'Kel. Bpk. Ramli Darwis & Ibu Susi',
-        'Kel. Bpk. H. Muliadi & Ibu Hj. Epa',
-        'Kel. Bpk. Erwil Muklis & Ibu Wis',
-        'Kel. Bpk. Nemi & Ibu Sulis'
-      ] },
-      { title: 'Keluarga Besar', names: [
-        'Kel. Bpk. Mashun Asro, S.I.P & Ibu Henny Herlina, M.Pd',
-        'Kel. Bpk. H. Kamarudin (Alm) · Bengkulu',
-        'Kel. Bpk. H. Luhip B · Arga Makmur',
-        'Kel. Bpk. Sahrul. ST (Opa) · Palembang',
-        'Kel. Bpk. Ir. Mukhlis MBJ Rumah Organik · Bogor'
-      ] }
-    ]
-  },
+  // Penutup: setelah salam penutup, tirai menutup dengan ucapan terima kasih untuk tamu
+  // (namanya dari link). "Buka Tirai Lagi" mengulang undangan dari awal.
+  credits: { enabled: true },
   // endpoint: API undangan (api/rsvp.js) yang menyimpan ke Firestore. Selama endpoint kosong,
   // form tampil dengan tombol nonaktif.
   // showWishes: tampilkan ucapan tamu di bawah form (sembunyikan satu ucapan dengan field

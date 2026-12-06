@@ -39,11 +39,12 @@
 .intro-names .intro-name {
   position: absolute; left: 50%; top: 20%; margin: 0; opacity: 0; transform: translate(-50%, -50%);
   display: grid; justify-items: center; white-space: nowrap; will-change: left, top, opacity;
-  font: 400 15vw/1.1 var(--script); font-size: 15cqw; color: #5c0f22; padding: 0 .3em;
+  font: 400 15vw/1.55 var(--script); font-size: 15cqw; color: #5c0f22; padding: 0 .3em;
   text-shadow: 0 1px 0 #fff3d299, 0 0 18px #ffedbfcc;
 }
+/* The role sits clear of the name's long tails (the f of Fifi drops well below the line). */
 .intro-names .intro-name small {
-  margin-top: -.1em; padding-left: .34em;
+  margin-top: 0; padding-left: .34em;
   font: 600 2.8vw/1.4 var(--serif); font-size: 2.8cqw; letter-spacing: .34em; text-transform: uppercase; color: #6b1a2a;
 }
 .intro-names .intro-name small::before, .intro-names .intro-name small::after {

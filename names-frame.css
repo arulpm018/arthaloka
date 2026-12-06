@@ -2,6 +2,8 @@
    Flowers behind the card and the vines printed on it sway from their stems;
    the lettering is live text (names/date come from wedding-config.js) and floats.
    Canvas = 1020 x 1337 px of the source art; all positions are % of it. */
+/* Head-room for the couple who peek over the card (23% of the card's height above it), below the label. */
+#names { padding-top: calc(72px + min(150px, 31vw)); }
 #names .names-art {
   position: relative; width: min(470px,100%); max-width: 100%;
   aspect-ratio: 1020 / 1337; margin-inline: auto;

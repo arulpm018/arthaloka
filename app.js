@@ -351,11 +351,8 @@
     }
   }
 
-  // End credits after the farewell; the curtain closes over them once the roll ends.
-  window.WeddingCredits?.mount({
-    config: config.credits, bride: config.bride, groom: config.groom, monogram: config.monogram, guest: suppliedGuest, reducedMotion, after,
-    dateLabel: (fmt(eventValue, { day: '2-digit', month: '2-digit', year: 'numeric' }) || '').replace(/\//g, ' . ')
-  });
+  // After the farewell the curtain closes with thanks to this guest; reopening it starts over.
+  window.WeddingCredits?.mount({ config: config.credits, guest: suppliedGuest || config.guestDefault, reducedMotion, after });
 
   // Section numbers follow the sections actually shown (gallery, RSVP, gift and credits are optional).
   $$('#invitation-content > .scene:not([hidden]) > .scene-number').forEach((label,index)=>{
