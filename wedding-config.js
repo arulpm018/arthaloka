@@ -84,42 +84,6 @@ window.weddingConfig = {
     photos: [
       {
             "order": 1,
-            "src": "assets/photos/MASPIC-290.webp",
-            "alt": "Pasangan duduk berdampingan di antara dekorasi bunga pink dan putih.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
-      },
-      {
-            "order": 2,
-            "src": "assets/photos/MASPIC-297.webp",
-            "alt": "Mempelai wanita duduk dan mempelai pria berdiri di sampingnya.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
-      },
-      {
-            "order": 3,
-            "src": "assets/photos/MASPIC-305.webp",
-            "alt": "Mempelai pria duduk dengan buket, mempelai wanita berdiri di sampingnya.",
-            "fit": "contain",
-            "focus": [
-                  50,
-                  50
-            ],
-            "width": 1440,
-            "height": 961
-      },
-      {
-            "order": 4,
             "src": "assets/photos/MASPIC-203.webp",
             "alt": "Pasangan saling memandang sambil membawa buket bunga di taman.",
             "fit": "contain",
@@ -131,9 +95,45 @@ window.weddingConfig = {
             "height": 961
       },
       {
-            "order": 5,
+            "order": 2,
             "src": "assets/photos/MASPIC-188.webp",
             "alt": "Mempelai wanita membawa buket dengan mempelai pria berdiri di belakangnya di taman.",
+            "fit": "contain",
+            "focus": [
+                  50,
+                  50
+            ],
+            "width": 1440,
+            "height": 961
+      },
+      {
+            "order": 3,
+            "src": "assets/photos/MASPIC-235.webp",
+            "alt": "Pasangan berpose di samping dinding batu dan tanaman hijau.",
+            "fit": "contain",
+            "focus": [
+                  50,
+                  50
+            ],
+            "width": 1440,
+            "height": 961
+      },
+      {
+            "order": 4,
+            "src": "assets/photos/MASPIC-194.webp",
+            "alt": "Pasangan berpelukan dengan buket bunga di taman.",
+            "fit": "contain",
+            "focus": [
+                  50,
+                  50
+            ],
+            "width": 1440,
+            "height": 961
+      },
+      {
+            "order": 5,
+            "src": "assets/photos/MASPIC-189.webp",
+            "alt": "Pasangan berdiri berdekatan membawa buket di halaman taman.",
             "fit": "contain",
             "focus": [
                   50,
